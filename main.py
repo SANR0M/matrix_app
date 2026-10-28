@@ -6,20 +6,24 @@ menu_text = '''
 5. Выход
 Ваш ввод: '''
 
+
 def main():
     while True:
         choice = input(menu_text).strip()
         if choice == '1':
-            print('')
+            print('Пункт 1 пока не готов')
         elif choice == '2':
-            print('')
+            print('Пункт 2 пока не готов')
         elif choice == '3':
-            print('')
+            print('Пункт 3 пока не готов')
         elif choice == '4':
-            print('')
+            print('Пункт 4 пока не готов')
         elif choice == '5':
-            print('')
+            print('До свидания!')
+            print('Программа закрыта.')
+            break
         else:
             print('Неверный ввод.')
+
 
 main()

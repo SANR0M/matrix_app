@@ -47,6 +47,14 @@ def column_means(array):
     return means
 
 
+def divide_by_max_abs(array):
+    max_abs = np.argmax(np.abs(array))
+    divisor = array.flat[max_abs]
+    if divisor == 0:
+        return None
+    return array/divisor
+
+
 def main():
     height = None
     width = None
@@ -104,7 +112,12 @@ def main():
                     for number, column in enumerate(column_means(array), 1):
                         print(f'Столбец {number}: {column}')
                 elif sub == 'б':
-                    print('Функция пока не готова')
+                    result = divide_by_max_abs(array)
+                    if result is None:
+                        print('Все элементы нулевые, деление невозможно')
+                    else:
+                        array = result
+                        print(array)
                 elif sub == 'в':
                     print('Функция пока не готова')
                 elif sub == 'г':

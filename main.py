@@ -60,6 +60,12 @@ def swap_first_last_rows(array):
     copy[[-1, 0]] = copy[[0, -1]]
     return copy
 
+
+def row_with_max_sum(array):
+    sums = np.sum(array, axis=1)
+    return np.argmax(sums)
+
+
 def main():
     height = None
     width = None
@@ -127,7 +133,10 @@ def main():
                     array = swap_first_last_rows(array)
                     print(array)
                 elif sub == 'г':
-                    print('Функция пока не готова')
+                    num = row_with_max_sum(array)
+                    print(f'Номер строки с наибольшей суммой: {num+1}')
+                    print(f'Сама строка: {array[num]}')
+                    print(f'Сумма строки: {array[num].sum()}')
                 elif sub == 'д':
                     print('Функция пока не готова')
                 elif sub == 'е':

@@ -78,7 +78,10 @@ def main():
                 else:
                     print('Неверный ввод.')
         elif choice == '3':
-            print('Пункт 3 пока не готов')
+            if array is None:
+                print('Сначала создайте массив.')
+            else:
+                print(array)
         elif choice == '4':
             print('Пункт 4 пока не готов')
         elif choice == '5':

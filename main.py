@@ -42,6 +42,11 @@ def create_array_manual(height, width):
     return result
 
 
+def column_means(array):
+    means = np.mean(array, axis=0)
+    return means
+
+
 def main():
     height = None
     width = None
@@ -96,7 +101,8 @@ def main():
             else:
                 sub = input(functions_text).strip()
                 if sub == 'а':
-                    print('Функция пока не готова')
+                    for number, column in enumerate(column_means(array), 1):
+                        print(f'Столбец {number}: {column}')
                 elif sub == 'б':
                     print('Функция пока не готова')
                 elif sub == 'в':

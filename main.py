@@ -55,6 +55,11 @@ def divide_by_max_abs(array):
     return array/divisor
 
 
+def swap_first_last_rows(array):
+    copy = array.copy()
+    copy[[-1, 0]] = copy[[0, -1]]
+    return copy
+
 def main():
     height = None
     width = None
@@ -119,7 +124,8 @@ def main():
                         array = result
                         print(array)
                 elif sub == 'в':
-                    print('Функция пока не готова')
+                    array = swap_first_last_rows(array)
+                    print(array)
                 elif sub == 'г':
                     print('Функция пока не готова')
                 elif sub == 'д':

@@ -13,6 +13,14 @@ mini_menu_text = '''
 2. Автоматически
 3. Назад
 Ваш ввод: '''
+functions_text = '''
+а) Среднее арифметическое каждого столбца
+б) Деление всех элементов на наибольший по модулю
+в) Поменять местами первую и последнюю строки
+г) Найти строку с наибольшей суммой элементов
+д) Найти номер строки с максимальным средним арифметическим
+е) Назад
+Ваш ввод: '''
 
 def create_array_auto(height, width):
     result = np.random.randint(0,101,(height, width))
@@ -83,7 +91,24 @@ def main():
             else:
                 print(array)
         elif choice == '4':
-            print('Пункт 4 пока не готов')
+            if array is None:
+                print('Сначала создайте массив.')
+            else:
+                sub = input(functions_text).strip()
+                if sub == 'а':
+                    print('Функция пока не готова')
+                elif sub == 'б':
+                    print('Функция пока не готова')
+                elif sub == 'в':
+                    print('Функция пока не готова')
+                elif sub == 'г':
+                    print('Функция пока не готова')
+                elif sub == 'д':
+                    print('Функция пока не готова')
+                elif sub == 'е':
+                    continue
+                else:
+                    print('Неверный ввод.')
         elif choice == '5':
             print('До свидания!')
             print('Программа закрыта.')

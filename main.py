@@ -1,3 +1,6 @@
+import numpy as np
+
+
 menu_text = '''
 1. Ввод размера массива
 2. Создание массива
@@ -5,11 +8,36 @@ menu_text = '''
 4. Выполнение функций
 5. Выход
 Ваш ввод: '''
+mini_menu_text = '''
+1. Вручную
+2. Автоматически
+3. Назад
+Ваш ввод: '''
+
+def create_array_auto(height, width):
+    result = np.random.randint(0,101,(height, width))
+    return result
+
+
+def create_array_manual(height, width):
+    result = np.zeros((height, width), dtype=int)
+    for i in range(height):
+        for j in range(width):
+            while True:
+                value = input(f'Введите элемент [{i}][{j}]: ').strip()
+                try:
+                    value = int(value)
+                    result[i][j] = value
+                    break
+                except ValueError:
+                    print('Значение должно быть целым числом.')
+    return result
 
 
 def main():
     height = None
     width = None
+    array = None
     while True:
         choice = input(menu_text).strip()
         if choice == '1':
@@ -30,10 +58,25 @@ def main():
                     raise ValueError('Ширина должна быть положительным целым числом.')
                 height, width = new_height, new_width
                 print(f'Размер сохранён: высота {height}, ширина {width}')
+                array = None
             except ValueError as error:
                 print(error)
         elif choice == '2':
-            print('Пункт 2 пока не готов')
+            if height is None or width is None:
+                print('Сначала введите размер.')
+                continue
+            else:
+                sub = input(mini_menu_text).strip()
+                if sub == '1':
+                    array = create_array_manual(height, width)
+                    print('Массив создан.')
+                elif sub == '2':
+                    array = create_array_auto(height, width)
+                    print('Массив создан.')
+                elif sub == '3':
+                    continue
+                else:
+                    print('Неверный ввод.')
         elif choice == '3':
             print('Пункт 3 пока не готов')
         elif choice == '4':

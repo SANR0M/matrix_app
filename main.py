@@ -66,6 +66,11 @@ def row_with_max_sum(array):
     return np.argmax(sums)
 
 
+def row_with_max_mean(array):
+    means = np.mean(array, axis=1)
+    return np.argmax(means)
+
+
 def main():
     height = None
     width = None
@@ -138,7 +143,10 @@ def main():
                     print(f'Сама строка: {array[num]}')
                     print(f'Сумма строки: {array[num].sum()}')
                 elif sub == 'д':
-                    print('Функция пока не готова')
+                    num = row_with_max_mean(array)
+                    print(f'Номер строки с наибольшим средним арифметическим: {num + 1}')
+                    print(f'Сама строка: {array[num]}')
+                    print(f'Среднее арифметическое строки: {array[num].mean()}')
                 elif sub == 'е':
                     continue
                 else:

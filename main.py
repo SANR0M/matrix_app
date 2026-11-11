@@ -22,6 +22,7 @@ functions_text = '''
 е) Назад
 Ваш ввод: '''
 
+
 def create_array_auto(height, width):
     result = np.random.randint(0,101,(height, width))
     return result
@@ -153,6 +154,7 @@ def main():
                     print('Неверный ввод.')
         elif choice == '5':
             print('До свидания!')
+            print('Увидимся! До встречи!')
             print('Программа закрыта.')
             break
         else:
